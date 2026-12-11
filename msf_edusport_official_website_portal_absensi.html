@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSF EduSport — Building Minds • Shaping Athletes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050D1A',
+                            900: '#071326',
+                            800: '#0D2142',
+                            700: '#153263',
+                        },
+                        gold: {
+                            300: '#F8E08E',
+                            400: '#F3D060',
+                            500: '#D4AF37',
+                            600: '#B59020',
+                        },
+                        swim: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Gold Metallic Gradient Text & Borders */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F8E08E 0%, #D4AF37 50%, #F3D060 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #F3D060 0%, #D4AF37 60%, #B59020 100%);
+        }
+        .bg-swim-gradient {
+            background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 50%, #38BDF8 100%);
+        }
+        .hero-pattern {
+            background-color: #071326;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(2, 132, 199, 0.18) 0%, transparent 50%);
+        }
+        .glass-nav {
+            background: rgba(7, 19, 38, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Hide scrollbar for clean horizontal tab scrolling on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-gold-500/20 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo & Title -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <!-- Custom SVG Emblem: MSF EduSport -->
+                    <div class="w-12 h-12 rounded-xl bg-navy-800 border border-gold-500/40 p-1 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="goldGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F8E08E"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#B59020"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer Laurel Ring -->
+                            <circle cx="50" cy="50" r="44" fill="none" stroke="url(#goldGradNav)" stroke-width="2.5" stroke-dasharray="120 18"/>
+                            <!-- Graduation Cap Top -->
+                            <polygon points="50,14 72,24 50,34 28,24" fill="url(#goldGradNav)"/>
+                            <path d="M36,28 V36 C36,40 64,40 64,36 V28" fill="none" stroke="url(#goldGradNav)" stroke-width="2.5"/>
+                            <line x1="70" y1="25" x2="70" y2="37" stroke="#F8E08E" stroke-width="2"/>
+                            <!-- Orbit Swoosh -->
+                            <ellipse cx="50" cy="34" rx="28" ry="8" transform="rotate(-14 50 34)" fill="none" stroke="url(#goldGradNav)" stroke-width="2.2"/>
+                            <!-- Bold MSF Letters -->
+                            <text x="50" y="66" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="25" fill="url(#goldGradNav)" letter-spacing="1">MSF</text>
+                            <!-- Bottom Ribbon -->
+                            <rect x="18" y="73" width="64" height="12" rx="3" fill="url(#goldGradNav)"/>
+                            <text x="50" y="81.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="7.5" fill="#071326" letter-spacing="0.8">EDUSPORT</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+                            MSF <span class="text-gold-gradient">EDUSPORT</span>
+                        </span>
+                        <span class="text-[10px] sm:text-[11px] text-gold-300/90 tracking-widest uppercase font-medium mt-1 block">
+                            Building Minds • Shaping Athletes
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+                    <a href="#beranda" class="hover:text-gold-400 transition-colors">Beranda</a>
+                    <a href="#divisi" class="hover:text-gold-400 transition-colors">Divisi & Paket</a>
+                    <a href="#jadwal" class="hover:text-gold-400 transition-colors">Jadwal & Cabang</a>
+                    <a href="#afiliasi" class="hover:text-gold-400 transition-colors">Afiliasi</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openCoachPortal()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all shadow-sm">
+                        <i class="fa-solid fa-clipboard-user text-gold-400"></i>
+                        <span>Portal Absensi Coach</span>
+                    </button>
+                    <button onclick="openRegModal('MSF Swimming Club - Reguler 4x (125K)', 'Karawang')" class="px-4 py-2.5 rounded-xl bg-gold-gradient hover:brightness-110 text-navy-950 text-xs sm:text-sm font-bold shadow-md transition-all">
+                        Daftar Sekarang
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button onclick="openCoachPortal()" class="p-2.5 rounded-xl bg-navy-800 border border-gold-500/40 text-gold-400 text-xs font-semibold" title="Portal Absensi Coach">
+                        <i class="fa-solid fa-clipboard-check"></i> Absen
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-slate-200 hover:bg-navy-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-gold-500/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Beranda</a>
+            <a href="#divisi" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Divisi & Daftar Paket</a>
+            <a href="#jadwal" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Jadwal & 3 Cabang</a>
+            <a href="#afiliasi" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-medium">Afiliasi Resmi</a>
+            <div class="pt-2 flex flex-col gap-2">
+                <button onclick="toggleMobileMenu(); openCoachPortal();" class="w-full py-3 rounded-xl bg-navy-800 border border-gold-500/40 text-gold-300 font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-lock text-gold-400"></i> Portal Absensi Coach
+                </button>
+                <button onclick="toggleMobileMenu(); openRegModal('MSF Swimming Club - Reguler 4x (125K)', 'Karawang');" class="w-full py-3 rounded-xl bg-gold-gradient text-navy-950 font-bold text-sm">
+                    Daftar Member Baru
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="hero-pattern text-white relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decorative SVG Wave Bottom -->
+        <div class="absolute bottom-0 left-0 right-0 pointer-events-none opacity-15">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 64L60 69.3C120 75 240 85 360 80C480 75 600 53 720 48C840 43 960 53 1080 64C1200 75 1320 85 1380 90.7L1440 96V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V64Z" fill="#38BDF8"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copywriting -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-300 text-xs font-bold tracking-wider uppercase mb-6 shadow-md">
+                        <i class="fa-solid fa-award text-gold-400"></i>
+                        <span>Building Minds • Shaping Athletes</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-tight tracking-tight mb-6">
+                        Membentuk Karakter Juara di <span class="text-swim-400">Kolam Renang</span> & <span class="text-gold-gradient">Ruang Kelas</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        <strong class="text-white">MSF EduSport</strong> adalah wadah pembinaan terpadu yang menggabungkan ketangguhan fisik olahraga akuatik melalui <span class="text-swim-400 font-semibold">MSF Let's Swimming Club</span> dan kecakapan komunikasi global bersama <span class="text-gold-400 font-semibold">MSF English Club</span> untuk wilayah Karawang, Cikampek, dan Purwakarta.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#jadwal" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gold-gradient hover:brightness-110 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>Cek Jadwal 3 Cabang</span>
+                        </a>
+                        <a href="#divisi" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-navy-800 hover:bg-navy-700 border border-slate-600/70 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all">
+                            <span>Lihat Paket & Biaya</span>
+                            <i class="fa-solid fa-arrow-down text-gold-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- Official Affiliation Pill -->
+                    <div id="afiliasi" class="inline-flex flex-col sm:flex-row items-center gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:px-5 backdrop-blur-sm">
+                        <!-- Custom SVG Emblem: Akuatik Indonesia Kabupaten Karawang -->
+                        <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow">
+                            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Left Navy Half Ring -->
+                                <path d="M47,12 A38,38 0 0,0 47,88 L47,72 A22,22 0 0,1 47,28 Z" fill="#0B2447"/>
+                                <path d="M16,38 L32,42 M14,52 L30,52 M18,66 L33,61" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Right Red Half Ring -->
+                                <path d="M53,12 A38,38 0 0,1 53,88 L53,72 A22,22 0 0,0 53,28 Z" fill="#D9232E"/>
+                                <path d="M84,38 L68,42 M86,52 L70,52 M82,66 L67,61" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <span class="text-[11px] uppercase tracking-wider text-gold-400 font-bold block">Afiliasi & Keanggotaan Resmi</span>
+                            <span class="text-sm sm:text-base font-bold text-white">Akuatik Indonesia — Kabupaten Karawang</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Cards (2 Divisions Visual Emblem Cards) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Card 1: MSF Let's Swimming Club -->
+                    <div class="rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-swim-500/40 p-6 shadow-2xl relative overflow-hidden group hover:border-swim-400 transition-all">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-swim-500/10 blur-xl"></div>
+                        <div class="flex items-center gap-4">
+                            <!-- Custom SVG Emblem: MSF Let's Swimming Club -->
+                            <div class="w-20 h-20 rounded-2xl bg-white p-1.5 shrink-0 shadow-lg flex items-center justify-center">
+                                <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="60" cy="60" r="54" fill="#061A3A" stroke="#0EA5E9" stroke-width="4"/>
+                                    <!-- Dynamic MSF Text -->
+                                    <text x="60" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-style="italic" font-size="28" fill="#38BDF8" stroke="#FFFFFF" stroke-width="0.8">MSF</text>
+                                    <!-- Butterfly Swimmer Silhouette -->
+                                    <circle cx="60" cy="56" r="6.5" fill="#FFFFFF"/>
+                                    <path d="M24,66 Q42,50 60,64 Q78,50 96,66" fill="none" stroke="#38BDF8" stroke-width="5.5" stroke-linecap="round"/>
+                                    <!-- Water Splash Waves -->
+                                    <path d="M18,74 Q38,67 60,74 T102,74" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Banner -->
+                                    <rect x="14" y="80" width="92" height="22" rx="6" fill="#0284C7"/>
+                                    <text x="60" y="90" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="7.5" fill="#FFFFFF">LETS SWIMMING</text>
+                                    <text x="60" y="98.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="6.5" fill="#BAE6FD" letter-spacing="1.5">CLUB</text>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+                                        <i class="fa-solid fa-circle text-[7px] mr-1"></i> AKTIF BERJALAN
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-extrabold text-xl text-white">MSF Let's Swimming Club</h3>
+                                <p class="text-slate-300 text-xs sm:text-sm mt-1">Kelas Reguler & Private untuk anak hingga remaja. Mulai <strong class="text-swim-400">Rp 125K</strong> / 4x pertemuan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: MSF English Club -->
+                    <div class="rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-gold-500/40 p-6 shadow-2xl relative overflow-hidden group hover:border-gold-400 transition-all">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-gold-500/10 blur-xl"></div>
+                        <div class="flex items-center gap-4">
+                            <!-- Custom SVG Emblem: MSF English Club -->
+                            <div class="w-20 h-20 rounded-2xl bg-navy-950 border border-gold-500/50 p-1.5 shrink-0 shadow-lg flex items-center justify-center">
+                                <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="engGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#F8E08E"/>
+                                            <stop offset="100%" stop-color="#D4AF37"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle cx="60" cy="60" r="52" fill="none" stroke="url(#engGold)" stroke-width="3"/>
+                                    <!-- Speech Bubble + Book Icon -->
+                                    <path d="M36,34 H84 A8,8 0 0,1 92,42 V64 A8,8 0 0,1 84,72 H56 L42,83 V72 H36 A8,8 0 0,1 28,64 V42 A8,8 0 0,1 36,34 Z" fill="none" stroke="url(#engGold)" stroke-width="3"/>
+                                    <text x="60" y="57" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="url(#engGold)">ABC</text>
+                                    <text x="60" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="9" fill="#F8E08E" letter-spacing="0.8">ENGLISH CLUB</text>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/40 text-[11px] font-bold">
+                                        <i class="fa-solid fa-sparkles mr-1"></i> COMING SOON
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-extrabold text-xl text-white">MSF English Club</h3>
+                                <p class="text-slate-300 text-xs sm:text-sm mt-1">Kelas Reguler / Small Group interaktif (<strong class="text-gold-400">Rp 125K</strong> / 4x). Dibuka pendaftaran Waiting List!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DIVISI & DAFTAR PAKET ==================== -->
+    <section id="divisi" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-swim-600 bg-swim-50 border border-swim-200 px-3.5 py-1.5 rounded-full">Program & Biaya Pendidikan</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-4 mb-3">
+                Pilih Divisi & Paket Latihan Terbaik
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+                Biaya transparan tanpa biaya tersembunyi. Dirancang fleksibel menyesuaikan kebutuhan perkembangan fisik dan akademik anak.
+            </p>
+        </div>
+
+        <!-- DIVISI 1: MSF LET'S SWIMMING CLUB -->
+        <div class="mb-16">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-8 border-b-2 border-swim-100">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-swim-gradient text-white flex items-center justify-center text-xl shadow-md">
+                        <i class="fa-solid fa-person-swimming"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-2xl text-navy-900">MSF Let's Swimming Club</h3>
+                        <p class="text-sm text-slate-500">Pembinaan renang dasar, teknik 4 gaya, hingga persiapan prestasi akuatik</p>
+                    </div>
+                </div>
+                <span class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                    <i class="fa-solid fa-circle-check mr-1"></i> Pendaftaran Dibuka (Karawang & Cikampek)
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Paket 1: Reguler 4x -->
+                <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-sky-50 text-swim-700 text-xs font-bold">PAKET REGULER</span>
+                            <span class="text-xs font-semibold text-slate-400">4x Pertemuan / Bln</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-navy-900 mb-2">Reguler Basic (4x)</h4>
+                        <div class="flex items-baseline gap-1 my-4">
+                            <span class="text-sm font-bold text-slate-500">Rp</span>
+                            <span class="font-display font-extrabold text-4xl text-navy-900">125.000</span>
+                            <span class="text-xs text-slate-500">/ 4x pertemuan</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-6">Cocok untuk pengenalan air (water confidence), pernapasan, dan teknik dasar renang seminggu sekali.</p>
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-swim-600 mt-1"></i> <span>4x sesi latihan terprogram</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-swim-600 mt-1"></i> <span>Didampingi Coach berpengalaman</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-swim-600 mt-1"></i> <span>Evaluasi teknik dasar renang</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-swim-600 mt-1"></i> <span>Tersedia di Karawang & Cikampek</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openRegModal('MSF Swimming - Reguler 4x Pertemuan (Rp 125.000)', 'Karawang')" class="w-full py-3.5 rounded-2xl bg-sky-50 hover:bg-swim-600 text-swim-700 hover:text-white font-bold text-sm border border-swim-200 transition-all">
+                        Daftar Paket 125K
+                    </button>
+                </div>
+
+                <!-- Paket 2: Reguler 8x (POPULAR) -->
+                <div class="bg-navy-900 text-white rounded-3xl border-2 border-swim-400 p-7 shadow-xl relative flex flex-col justify-between transform md:-translate-y-2">
+                    <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-swim-gradient text-white text-[11px] font-extrabold tracking-wide uppercase shadow">
+                        Paling Hemat • Best Value
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-swim-500/20 text-swim-300 text-xs font-bold">PAKET INTENSIF</span>
+                            <span class="text-xs font-semibold text-slate-400">8x Pertemuan / Bln</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-white mb-2">Reguler Pro (8x)</h4>
+                        <div class="flex items-baseline gap-1 my-4">
+                            <span class="text-sm font-bold text-swim-300">Rp</span>
+                            <span class="font-display font-extrabold text-4xl text-white">185.000</span>
+                            <span class="text-xs text-slate-400">/ 8x pertemuan</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mb-6">Latihan 2x seminggu untuk akselerasi penguasaan gaya renang, daya tahan fisik, dan kelincahan di air.</p>
+                        <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-swim-400 mt-1"></i> <span><strong>8x sesi latihan</strong> (2x lebih sering, jauh lebih hemat)</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-swim-400 mt-1"></i> <span>Percepatan penguasaan 4 gaya renang</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-swim-400 mt-1"></i> <span>Catatan progres perkembangan atlet</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-swim-400 mt-1"></i> <span>Rekomendasi pembinaan klub Akuatik</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openRegModal('MSF Swimming - Reguler 8x Pertemuan (Rp 185.000)', 'Cikampek')" class="w-full py-3.5 rounded-2xl bg-swim-gradient hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-swim-500/30 transition-all">
+                        Pilih Paket 185K
+                    </button>
+                </div>
+
+                <!-- Paket 3: Private 4x -->
+                <div class="bg-white rounded-3xl border border-gold-400/60 p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">PRIVATE 1-ON-1</span>
+                            <span class="text-xs font-semibold text-slate-400">4x Pertemuan</span>
+                        </div>
+                        <h4 class="font-display font-bold text-xl text-navy-900 mb-2">Private Eksklusif (4x)</h4>
+                        <div class="flex items-baseline gap-1 my-4">
+                            <span class="text-sm font-bold text-slate-500">Rp</span>
+                            <span class="font-display font-extrabold text-4xl text-navy-900">255.000</span>
+                            <span class="text-xs text-slate-500">/ 4x pertemuan</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-6">Pendampingan penuh 1 pelatih khusus untuk 1 siswa. Ideal untuk pemula yang butuh perhatian ekstra atau koreksi teknik.</p>
+                        <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-500 mt-1"></i> <span><strong>1 Coach khusus 1 Siswa</strong> (Fokus 100%)</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-500 mt-1"></i> <span>Penyesuaian tempo belajar personal</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-500 mt-1"></i> <span>Penanganan khusus trauma air / pemula</span></li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-star text-gold-500 mt-1"></i> <span>Jadwal fleksibel sesuai kesepakatan</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openRegModal('MSF Swimming - Private 4x Pertemuan (Rp 255.000)', 'Karawang')" class="w-full py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-bold text-sm transition-all">
+                        Daftar Kelas Private
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIVISI 2: MSF ENGLISH CLUB (COMING SOON) -->
+        <div class="rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white p-7 sm:p-10 border border-gold-500/40 shadow-2xl relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-500/50 text-gold-300 text-xs font-extrabold tracking-wider uppercase">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Coming Soon • Pre-Registration Waiting List</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                        MSF English Club — <span class="text-gold-gradient">Fun & Confident Speaking</span>
+                    </h3>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Melengkapi ketangguhan fisik di kolam renang, MSF English Club hadir membangun keberanian berbicara Bahasa Inggris secara aktif, menyenangkan, dan aplikatif untuk anak dan remaja.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-gold-500/20 text-xs sm:text-sm text-gold-200 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-gold-400 text-base mt-0.5"></i>
+                        <span>
+                            <strong>Info Sistem Kelas:</strong> Saat pembukaan perdana nanti, MSF English Club berfokus pada <strong>Kelas Reguler / Small Group</strong> (belum membuka kelas Private) agar suasana diskusi dan praktik percakapan antar siswa lebih hidup dan percaya diri.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- English Club Pricing Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-navy-900 rounded-2xl p-6 sm:p-7 shadow-xl border-2 border-gold-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold">KELAS REGULER</span>
+                            <span class="text-xs font-bold text-slate-500">4x Pertemuan</span>
+                        </div>
+                        <h4 class="font-display font-extrabold text-xl text-navy-900">Reguler Small Group</h4>
+                        <div class="flex items-baseline gap-1 my-3">
+                            <span class="text-sm font-bold text-slate-500">Rp</span>
+                            <span class="font-display font-extrabold text-4xl text-navy-900">125.000</span>
+                            <span class="text-xs text-slate-500">/ 4x pertemuan</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-600"></i> <span>4x Pertemuan Interaktif (Speaking & Vocabulary)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-600"></i> <span>Kelompok belajar kecil & kondusif</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-600"></i> <span>Prioritas kuota kelas perdana bagi pendaftar Waiting List</span></li>
+                        </ul>
+                        <button onclick="openRegModal('MSF English Club - Waiting List Reguler 4x (Rp 125.000)', 'Karawang')" class="w-full py-3.5 rounded-xl bg-gold-gradient hover:brightness-110 text-navy-950 font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Gabung Waiting List English Club</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== JADWAL LATIHAN & 3 CABANG ==================== -->
+    <section id="jadwal" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-navy-800 bg-gold-300/60 px-3.5 py-1.5 rounded-full">Jangkauan Wilayah</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-4 mb-3">
+                    Jadwal Latihan & Lokasi 3 Cabang
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Pilih cabang terdekat untuk melihat detail lokasi kolam renang dan hari latihan aktif.
+                </p>
+            </div>
+
+            <!-- Interactive Branch Filter Buttons -->
+            <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-10">
+                <button onclick="filterBranch('all')" id="tab-all" class="branch-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-navy-900 text-gold-300 shadow-md shrink-0 transition-all">
+                    Semua Cabang (3)
+                </button>
+                <button onclick="filterBranch('karawang')" id="tab-karawang" class="branch-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 border border-slate-200 shrink-0 transition-all">
+                    <i class="fa-solid fa-location-dot text-swim-600 mr-1"></i> Karawang
+                </button>
+                <button onclick="filterBranch('cikampek')" id="tab-cikampek" class="branch-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 border border-slate-200 shrink-0 transition-all">
+                    <i class="fa-solid fa-location-dot text-swim-600 mr-1"></i> Cikampek
+                </button>
+                <button onclick="filterBranch('purwakarta')" id="tab-purwakarta" class="branch-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 border border-slate-200 shrink-0 transition-all">
+                    <i class="fa-solid fa-hourglass-half text-gold-600 mr-1"></i> Purwakarta (2027)
+                </button>
+            </div>
+
+            <!-- Branch Cards Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                
+                <!-- CABANG 1: KARAWANG -->
+                <div data-branch="karawang" class="branch-card bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                <i class="fa-solid fa-circle text-[8px] mr-1"></i> CABANG AKTIF
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">CABANG 01</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-navy-900 mb-1">Cabang Karawang</h3>
+                        <p class="text-xs text-slate-500 mb-6">Wilayah Karawang Kota & Sekitarnya</p>
+
+                        <!-- Kolam Permata Ruby -->
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 mb-5">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-swim-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-water"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-swim-700 block">Lokasi Kolam Renang</span>
+                                    <h4 class="font-bold text-base text-navy-900">Kolam Permata Ruby</h4>
+                                    <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-navy-800">
+                                        <i class="fa-regular fa-calendar text-swim-600"></i>
+                                        <span>Khusus Hari Minggu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-600 space-y-2 mb-6">
+                            <p><i class="fa-solid fa-circle-info text-swim-600 mr-1.5"></i> Melayani kelas Reguler (4x/8x) & Private Swimming.</p>
+                            <p><i class="fa-solid fa-language text-gold-600 mr-1.5"></i> MSF English Club: <em>Waiting List Dibuka</em>.</p>
+                        </div>
+                    </div>
+
+                    <button onclick="openRegModal('MSF Swimming - Reguler 4x (125K)', 'Karawang (Permata Ruby)')" class="w-full py-3.5 rounded-2xl bg-swim-600 hover:bg-swim-700 text-white font-bold text-sm transition-all">
+                        Daftar Cabang Karawang
+                    </button>
+                </div>
+
+                <!-- CABANG 2: CIKAMPEK (2 KOLAM) -->
+                <div data-branch="cikampek" class="branch-card bg-white rounded-3xl border-2 border-swim-500/40 p-7 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                <i class="fa-solid fa-circle text-[8px] mr-1"></i> 2 LOKASI KOLAM
+                            </span>
+                            <span class="text-xs font-bold text-slate-400">CABANG 02</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-navy-900 mb-1">Cabang Cikampek</h3>
+                        <p class="text-xs text-slate-500 mb-6">Pilihan jadwal fleksibel di 2 titik kolam renang</p>
+
+                        <!-- Kolam 1: Delonk -->
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 mb-3.5">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-swim-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-sm">
+                                    <i class="fa-solid fa-1"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-base text-navy-900">Kolam Renang Delonk</h4>
+                                    <div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-navy-800">
+                                        <i class="fa-regular fa-calendar text-swim-600"></i>
+                                        <span>Jumat, Sabtu & Minggu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kolam 2: Bunda Wiens -->
+                        <div class="p-4 rounded-2xl bg-sky-50/80 border border-sky-200 mb-5">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-swim-600 text-white flex items-center justify-center shrink-0 mt-0.5 text-sm">
+                                    <i class="fa-solid fa-2"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-base text-navy-900">Kolam Bunda Wiens</h4>
+                                    <div class="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold text-navy-800">
+                                        <i class="fa-regular fa-sun text-amber-500"></i>
+                                        <span>Sabtu & Minggu (Pagi)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openRegModal('MSF Swimming - Reguler 4x (125K)', 'Cikampek (Kolam Delonk)')" class="w-full py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition-all">
+                        Daftar Cabang Cikampek
+                    </button>
+                </div>
+
+                <!-- CABANG 3: PURWAKARTA (COMING SOON 27 MARET 2027) -->
+                <div data-branch="purwakarta" class="branch-card bg-gradient-to-b from-navy-900 to-navy-950 text-white rounded-3xl border border-gold-500/40 p-7 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/40 text-xs font-extrabold">
+                                <i class="fa-solid fa-rocket mr-1"></i> COMING SOON
+                            </span>
+                            <span class="text-xs font-bold text-gold-400/70">CABANG 03</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-white mb-1">Cabang Purwakarta</h3>
+                        <p class="text-xs text-slate-300 mb-5">Ekspansi resmi MSF EduSport ke wilayah Purwakarta</p>
+
+                        <!-- Grand Opening Target Box -->
+                        <div class="p-4 rounded-2xl bg-white/5 border border-gold-500/30 mb-5 text-center">
+                            <span class="text-[11px] uppercase tracking-widest text-gold-400 font-bold block mb-1">Target Grand Opening</span>
+                            <div class="font-display font-extrabold text-xl text-white mb-3">27 Maret 2027</div>
+                            
+                            <!-- Live JS Countdown -->
+                            <div id="purwakarta-countdown" class="grid grid-cols-4 gap-2 text-center">
+                                <div class="bg-navy-950/90 border border-gold-500/20 rounded-xl py-2">
+                                    <span id="cd-days" class="font-display font-extrabold text-lg text-gold-400 block leading-none">--</span>
+                                    <span class="text-[10px] text-slate-400 uppercase">Hari</span>
+                                </div>
+                                <div class="bg-navy-950/90 border border-gold-500/20 rounded-xl py-2">
+                                    <span id="cd-hours" class="font-display font-extrabold text-lg text-gold-400 block leading-none">--</span>
+                                    <span class="text-[10px] text-slate-400 uppercase">Jam</span>
+                                </div>
+                                <div class="bg-navy-950/90 border border-gold-500/20 rounded-xl py-2">
+                                    <span id="cd-mins" class="font-display font-extrabold text-lg text-gold-400 block leading-none">--</span>
+                                    <span class="text-[10px] text-slate-400 uppercase">Menit</span>
+                                </div>
+                                <div class="bg-navy-950/90 border border-gold-500/20 rounded-xl py-2">
+                                    <span id="cd-secs" class="font-display font-extrabold text-lg text-gold-400 block leading-none">--</span>
+                                    <span class="text-[10px] text-slate-400 uppercase">Detik</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-300 mb-6">
+                            Daftarkan putra-putri Anda dalam daftar tunggu prioritas untuk mendapatkan info lokasi kolam & promo pembukaan Purwakarta.
+                        </p>
+                    </div>
+
+                    <button onclick="openRegModal('Pre-Register Cabang Purwakarta (Grand Opening 27 Maret 2027)', 'Purwakarta (Coming Soon)')" class="w-full py-3.5 rounded-2xl bg-gold-gradient hover:brightness-110 text-navy-950 font-extrabold text-sm transition-all">
+                        Daftar Info Purwakarta
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CALL TO ACTION BANNER ==================== -->
+    <section class="py-14 bg-navy-900 text-white border-b border-gold-500/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-3">
+                Siap Bergabung Bersama Keluarga Besar <span class="text-gold-gradient">MSF EduSport</span>?
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-7">
+                Konsultasikan jadwal latihan atau amankan kuota kelas renang dan waiting list English Club sekarang juga.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openRegModal('MSF Swimming - Reguler 4x (125K)', 'Karawang')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gold-gradient text-navy-950 font-extrabold text-sm shadow-lg">
+                    Isi Formulir Pendaftaran
+                </button>
+                <button onclick="openCoachPortal()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-navy-800 border border-gold-500/40 text-gold-300 font-semibold text-sm hover:bg-navy-700 transition-all">
+                    <i class="fa-solid fa-clipboard-user mr-1.5"></i> Masuk Portal Absensi Coach
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-400 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="font-display font-extrabold text-lg text-white mb-2">
+                        MSF <span class="text-gold-400">EDUSPORT</span>
+                    </div>
+                    <p class="text-xs text-gold-300/80 uppercase tracking-wider font-semibold mb-3">Building Minds • Shaping Athletes</p>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Lembaga pembinaan olahraga akuatik (MSF Let's Swimming Club) dan edukasi bahasa (MSF English Club) yang terafiliasi resmi dengan Akuatik Indonesia Kabupaten Karawang.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Cabang Operasional</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><i class="fa-solid fa-location-dot text-swim-400 mr-2"></i><strong>Karawang:</strong> Kolam Permata Ruby (Minggu)</li>
+                        <li><i class="fa-solid fa-location-dot text-swim-400 mr-2"></i><strong>Cikampek 1:</strong> Kolam Delonk (Jumat–Minggu)</li>
+                        <li><i class="fa-solid fa-location-dot text-swim-400 mr-2"></i><strong>Cikampek 2:</strong> Bunda Wiens (Sabtu–Minggu Pagi)</li>
+                        <li><i class="fa-solid fa-clock text-gold-400 mr-2"></i><strong>Purwakarta:</strong> Coming Soon (27 Maret 2027)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Akses Cepat</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#divisi" class="hover:text-gold-400 transition-colors">Daftar Paket & Harga</a></li>
+                        <li><a href="#jadwal" class="hover:text-gold-400 transition-colors">Jadwal Latihan per Cabang</a></li>
+                        <li><button onclick="openRegModal('MSF English Club - Waiting List (125K)', 'Karawang')" class="hover:text-gold-400 transition-colors">Waiting List MSF English Club</button></li>
+                        <li><button onclick="openCoachPortal()" class="text-gold-400 hover:underline font-semibold">Login Absensi Coach / Admin</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+                <p>&copy; 2026 MSF EduSport. All Rights Reserved.</p>
+                <p>Terafiliasi dengan <span class="text-slate-300 font-semibold">Akuatik Indonesia Kab. Karawang</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: FORMULIR PENDAFTARAN & WAITING LIST ==================== -->
+    <div id="reg-modal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-8">
+            <button onclick="closeRegModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="px-3 py-1 rounded-full bg-gold-300/50 text-navy-900 text-xs font-extrabold uppercase">Formulir Pendaftaran Online</span>
+                <h3 class="font-display font-extrabold text-2xl text-navy-900 mt-2">Daftar Member / Waiting List</h3>
+                <p class="text-xs text-slate-500 mt-1">Data Anda otomatis tersimpan ke sistem admin & siap diteruskan ke WhatsApp Coach.</p>
+            </div>
+
+            <form id="registration-form" onsubmit="submitRegistration(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Siswa / Atlet *</label>
+                    <input type="text" id="reg-name" required placeholder="Contoh: Muhammad Arkan Pratama" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-swim-600 focus:ring-2 focus:ring-swim-200 outline-none text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Usia (Tahun) *</label>
+                        <input type="number" id="reg-age" required min="3" max="60" placeholder="Contoh: 8" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-swim-600 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp Ortu/Siswa *</label>
+                        <input type="tel" id="reg-wa" required placeholder="0812xxxxxxxx" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-swim-600 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilihan Cabang & Lokasi *</label>
+                    <select id="reg-branch" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-swim-600 outline-none text-sm bg-white">
+                        <option value="Karawang (Permata Ruby)">Karawang — Kolam Permata Ruby (Minggu)</option>
+                        <option value="Cikampek (Kolam Delonk)">Cikampek — Kolam Delonk (Jumat–Minggu)</option>
+                        <option value="Cikampek (Bunda Wiens)">Cikampek — Kolam Bunda Wiens (Sabtu–Minggu Pagi)</option>
+                        <option value="Purwakarta (Coming Soon)">Purwakarta — Coming Soon (27 Maret 2027)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilihan Divisi & Paket *</label>
+                    <select id="reg-package" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-swim-600 outline-none text-sm bg-white">
+                        <option value="MSF Swimming - Reguler 4x (125K)">MSF Swimming — Reguler 4x Pertemuan (Rp 125.000)</option>
+                        <option value="MSF Swimming - Reguler 8x (185K)">MSF Swimming — Reguler 8x Pertemuan (Rp 185.000)</option>
+                        <option value="MSF Swimming - Private 4x (255K)">MSF Swimming — Private 1-on-1 4x (Rp 255.000)</option>
+                        <option value="MSF English Club - Waiting List Reguler 4x (125K)">MSF English Club — Waiting List Reguler 4x (Rp 125.000)</option>
+                    </select>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                    <button type="submit" class="flex-1 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-bold text-sm shadow-md transition-all">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Pendaftaran
+                    </button>
+                    <button type="button" onclick="sendToWhatsAppDirect()" class="flex-1 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Kirim via WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: PORTAL ABSENSI COACH & ADMIN ==================== -->
+    <div id="coach-modal" class="hidden fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-gold-500/40 overflow-hidden my-auto">
+            
+            <!-- Modal Header -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b border-gold-500/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gold-gradient text-navy-950 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-base sm:text-lg leading-none">Portal Absensi Coach MSF EduSport</h3>
+                        <span class="text-[11px] text-gold-300">Sistem Presensi & Rekap Kehadiran Atlet / Siswa</span>
+                    </div>
+                </div>
+                <button onclick="closeCoachPortal()" class="w-9 h-9 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- STEP A: PIN LOCK SCREEN -->
+            <div id="coach-pin-screen" class="p-8 sm:p-12 text-center max-w-md mx-auto">
+                <div class="w-16 h-16 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-xl text-navy-900 mb-1">Akses Khusus Coach & Admin</h4>
+                <p class="text-xs text-slate-500 mb-6">Masukkan PIN keamanan untuk mengisi absensi latihan atau melihat data pendaftar baru.</p>
+                
+                <form onsubmit="verifyCoachPin(event)" class="space-y-4">
+                    <input type="password" id="coach-pin-input" maxlength="6" placeholder="Masukkan PIN (Demo: 1234)" class="w-full text-center tracking-[0.5em] font-bold text-lg px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-navy-900 outline-none">
+                    <p id="pin-error" class="hidden text-xs text-red-600 font-semibold">PIN salah! Gunakan PIN demo: 1234</p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-bold text-sm shadow-md">
+                        Buka Dashboard Absensi
+                    </button>
+                </form>
+                <div class="mt-4 inline-block px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 font-medium">
+                    <i class="fa-solid fa-key mr-1"></i> PIN Demo Testing: <strong>1234</strong>
+                </div>
+            </div>
+
+            <!-- STEP B: ATTENDANCE DASHBOARD (UNLOCKED) -->
+            <div id="coach-dashboard" class="hidden p-5 sm:p-7 max-h-[82vh] overflow-y-auto">
+                
+                <!-- Dashboard Sub-Navigation Tabs -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+                    <div class="flex gap-2">
+                        <button onclick="switchCoachTab('absen')" id="ctab-absen" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-gold-300">
+                            <i class="fa-solid fa-user-check mr-1"></i> Input Absensi
+                        </button>
+                        <button onclick="switchCoachTab('rekap')" id="ctab-rekap" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            <i class="fa-solid fa-clock-rotate-left mr-1"></i> Riwayat Absen (<span id="history-count">0</span>)
+                        </button>
+                        <button onclick="switchCoachTab('pendaftar')" id="ctab-pendaftar" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            <i class="fa-solid fa-users mr-1"></i> Pendaftar Baru (<span id="registrant-count">0</span>)
+                        </button>
+                    </div>
+                    <button onclick="lockCoachPortal()" class="text-xs text-red-600 hover:underline font-semibold">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Kunci Portal
+                    </button>
+                </div>
+
+                <!-- TAB 1: INPUT ABSENSI -->
+                <div id="view-absen">
+                    <!-- Filter Controls -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Divisi Klub</label>
+                            <select id="att-division" onchange="renderStudentList()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-900">
+                                <option value="MSF Swimming Club">MSF Let's Swimming Club</option>
+                                <option value="MSF English Club">MSF English Club (Pre-Class)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Cabang & Lokasi Kolam</label>
+                            <select id="att-location" onchange="renderStudentList()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-900">
+                                <option value="Karawang - Permata Ruby">Karawang — Permata Ruby</option>
+                                <option value="Cikampek - Kolam Delonk">Cikampek — Kolam Delonk</option>
+                                <option value="Cikampek - Bunda Wiens">Cikampek — Bunda Wiens</option>
+                                <option value="Purwakarta - Pre-Launch">Purwakarta — Pre-Launch</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tanggal Latihan</label>
+                            <input type="date" id="att-date" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-900">
+                        </div>
+                    </div>
+
+                    <!-- Quick Add New Student Form -->
+                    <form onsubmit="addStudent(event)" class="flex flex-col sm:flex-row gap-2 mb-5">
+                        <input type="text" id="new-student-name" required placeholder="Tambah nama siswa/atlet baru di lokasi ini..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-swim-600 outline-none">
+                        <select id="new-student-pkg" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                            <option value="Reguler 4x (125K)">Reguler 4x (125K)</option>
+                            <option value="Reguler 8x (185K)">Reguler 8x (185K)</option>
+                            <option value="Private 4x (255K)">Private 4x (255K)</option>
+                        </select>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-swim-600 hover:bg-swim-700 text-white font-bold text-xs sm:text-sm shrink-0">
+                            <i class="fa-solid fa-plus mr-1"></i> Tambah Siswa
+                        </button>
+                    </form>
+
+                    <!-- Live Attendance Counter Summary -->
+                    <div class="grid grid-cols-4 gap-2 mb-4 text-center">
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <span id="sum-H" class="font-display font-extrabold text-lg text-emerald-700 block">0</span>
+                            <span class="text-[11px] font-bold text-emerald-800">Hadir (H)</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+                            <span id="sum-I" class="font-display font-extrabold text-lg text-sky-700 block">0</span>
+                            <span class="text-[11px] font-bold text-sky-800">Izin (I)</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                            <span id="sum-S" class="font-display font-extrabold text-lg text-amber-700 block">0</span>
+                            <span class="text-[11px] font-bold text-amber-800">Sakit (S)</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+                            <span id="sum-A" class="font-display font-extrabold text-lg text-rose-700 block">0</span>
+                            <span class="text-[11px] font-bold text-rose-800">Alpha (A)</span>
+                        </div>
+                    </div>
+
+                    <!-- Student Attendance List -->
+                    <div id="student-list-container" class="space-y-2.5 mb-6">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                    <!-- Save Attendance Button -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                        <span class="text-xs text-slate-500">Klik tombol status <strong>H / I / S / A</strong> di samping nama siswa lalu simpan.</span>
+                        <button onclick="saveAttendanceRecord()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gold-gradient hover:brightness-110 text-navy-950 font-extrabold text-sm shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Simpan & Rekap Absensi Hari Ini</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: RIWAYAT ABSENSI -->
+                <div id="view-rekap" class="hidden space-y-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-bold text-navy-900 text-sm">Log Rekapitulasi Absensi Tersimpan</h4>
+                        <button onclick="clearAttendanceHistory()" class="text-xs text-rose-600 hover:underline">Hapus Riwayat</button>
+                    </div>
+                    <div id="history-list-container" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: DATA PENDAFTAR / WAITING LIST BARU -->
+                <div id="view-pendaftar" class="hidden space-y-3">
+                    <h4 class="font-bold text-navy-900 text-sm mb-2">Data Calon Member & Waiting List (Dari Form Website)</h4>
+                    <div id="registrant-list-container" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy-900 text-white border border-gold-500/50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm transition-all">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+        <span id="toast-msg" class="text-xs sm:text-sm font-medium">Berhasil disimpan!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. INITIAL SAMPLE DATA & LOCALSTORAGE SETUP
+        const DEFAULT_STUDENTS = [
+            { id: 101, name: "Rafka Alfarizi", division: "MSF Swimming Club", location: "Karawang - Permata Ruby", pkg: "Reguler 4x (125K)", status: "H" },
+            { id: 102, name: "Nayla Azzahra", division: "MSF Swimming Club", location: "Karawang - Permata Ruby", pkg: "Private 4x (255K)", status: "H" },
+            { id: 103, name: "Kenzo Pratama", division: "MSF Swimming Club", location: "Karawang - Permata Ruby", pkg: "Reguler 8x (185K)", status: "H" },
+            { id: 201, name: "Zidan Maulana", division: "MSF Swimming Club", location: "Cikampek - Kolam Delonk", pkg: "Reguler 8x (185K)", status: "H" },
+            { id: 202, name: "Aisyah Putri", division: "MSF Swimming Club", location: "Cikampek - Kolam Delonk", pkg: "Reguler 4x (125K)", status: "I" },
+            { id: 203, name: "Galang Ramadhan", division: "MSF Swimming Club", location: "Cikampek - Kolam Delonk", pkg: "Private 4x (255K)", status: "H" },
+            { id: 301, name: "Khaira Salsabila", division: "MSF Swimming Club", location: "Cikampek - Bunda Wiens", pkg: "Reguler 4x (125K)", status: "H" },
+            { id: 302, name: "Arsya Wijaya", division: "MSF Swimming Club", location: "Cikampek - Bunda Wiens", pkg: "Reguler 8x (185K)", status: "H" },
+            { id: 401, name: "Alika Kirana (Waiting List)", division: "MSF English Club", location: "Karawang - Permata Ruby", pkg: "Reguler 4x (125K)", status: "H" }
+        ];
+
+        let students = JSON.parse(localStorage.getItem('msf_students')) || DEFAULT_STUDENTS;
+        let attendanceHistory = JSON.parse(localStorage.getItem('msf_att_history')) || [];
+        let newRegistrants = JSON.parse(localStorage.getItem('msf_registrants')) || [];
+
+        // Set default date input to today
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('att-date');
+            if (dateInput) dateInput.value = today;
+
+            startPurwakartaCountdown();
+            renderStudentList();
+            updateBadges();
+        });
+
+        // 2. TOAST NOTIFICATION HELPER (NO ALERT())
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = message;
+            icon.className = isSuccess 
+                ? "fa-solid fa-circle-check text-gold-400 text-lg" 
+                : "fa-solid fa-circle-exclamation text-rose-400 text-lg";
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // 3. MOBILE MENU TOGGLE
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 4. BRANCH FILTER TABS
+        function filterBranch(branch) {
+            // Update tab styles
+            document.querySelectorAll('.branch-tab').forEach(btn => {
+                btn.className = "branch-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-slate-200 border border-slate-200 shrink-0 transition-all";
+            });
+            const activeBtn = document.getElementById(`tab-${branch}`);
+            if (activeBtn) {
+                activeBtn.className = "branch-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-navy-900 text-gold-300 shadow-md shrink-0 transition-all";
+            }
+
+            // Show/Hide Branch Cards
+            document.querySelectorAll('.branch-card').forEach(card => {
+                if (branch === 'all' || card.dataset.branch === branch) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. COUNTDOWN TIMER TO PURWAKARTA GRAND OPENING (27 MARCH 2027)
+        function startPurwakartaCountdown() {
+            const targetDate = new Date("2027-03-27T08:00:00+07:00").getTime();
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('cd-days').textContent = "00";
+                    document.getElementById('cd-hours').textContent = "00";
+                    document.getElementById('cd-mins').textContent = "00";
+                    document.getElementById('cd-secs').textContent = "00";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        // 6. REGISTRATION MODAL & WHATSAPP INTEGRATION
+        function openRegModal(pkgDefault, branchDefault) {
+            const modal = document.getElementById('reg-modal');
+            const pkgSelect = document.getElementById('reg-package');
+            const branchSelect = document.getElementById('reg-branch');
+
+            // Match closest option
+            for (let opt of pkgSelect.options) {
+                if (opt.value.includes(pkgDefault.split(' ')[0])) {
+                    pkgSelect.value = opt.value;
+                }
+                if (opt.value === pkgDefault) {
+                    pkgSelect.value = opt.value;
+                    break;
+                }
+            }
+            for (let opt of branchSelect.options) {
+                if (opt.value.toLowerCase().includes(branchDefault.toLowerCase())) {
+                    branchSelect.value = opt.value;
+                    break;
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeRegModal() {
+            document.getElementById('reg-modal').classList.add('hidden');
+        }
+
+        function submitRegistration(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const age = document.getElementById('reg-age').value.trim();
+            const wa = document.getElementById('reg-wa').value.trim();
+            const branch = document.getElementById('reg-branch').value;
+            const pkg = document.getElementById('reg-package').value;
+
+            const entry = {
+                id: Date.now(),
+                name,
+                age,
+                wa,
+                branch,
+                pkg,
+                date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+            };
+
+            newRegistrants.unshift(entry);
+            localStorage.setItem('msf_registrants', JSON.stringify(newRegistrants));
+            updateBadges();
+
+            document.getElementById('registration-form').reset();
+            closeRegModal();
+            showToast(`Pendaftaran ${name} berhasil masuk ke sistem Coach!`);
+        }
+
+        function sendToWhatsAppDirect() {
+            const name = document.getElementById('reg-name').value.trim() || "(Belum diisi)";
+            const age = document.getElementById('reg-age').value.trim() || "-";
+            const branch = document.getElementById('reg-branch').value;
+            const pkg = document.getElementById('reg-package').value;
+
+            const text = `Halo Admin/Coach *MSF EduSport*!%0A%0ASaya ingin mendaftar program:%0A• *Nama Siswa:* ${encodeURIComponent(name)}%0A• *Usia:* ${encodeURIComponent(age)} Tahun%0A• *Cabang/Lokasi:* ${encodeURIComponent(branch)}%0A• *Paket:* ${encodeURIComponent(pkg)}%0A%0AMohon info jadwal & prosedur selanjutnya. Terima kasih!`;
+            
+            // Replace phone number with official admin WA when live
+            window.open(`https://wa.me/6281200000000?text=${text}`, '_blank');
+        }
+
+        // 7. COACH PORTAL & ATTENDANCE LOGIC
+        function openCoachPortal() {
+            document.getElementById('coach-modal').classList.remove('hidden');
+        }
+
+        function closeCoachPortal() {
+            document.getElementById('coach-modal').classList.add('hidden');
+        }
+
+        function verifyCoachPin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('coach-pin-input').value.trim();
+            const err = document.getElementById('pin-error');
+
+            if (pin === '1234') {
+                err.classList.add('hidden');
+                document.getElementById('coach-pin-screen').classList.add('hidden');
+                document.getElementById('coach-dashboard').classList.remove('hidden');
+                renderStudentList();
+                renderHistoryList();
+                renderRegistrantList();
+                showToast("Login berhasil! Selamat bertugas, Coach.");
+            } else {
+                err.classList.remove('hidden');
+            }
+        }
+
+        function lockCoachPortal() {
+            document.getElementById('coach-pin-input').value = '';
+            document.getElementById('coach-dashboard').classList.add('hidden');
+            document.getElementById('coach-pin-screen').classList.remove('hidden');
+        }
+
+        function switchCoachTab(tabName) {
+            ['absen', 'rekap', 'pendaftar'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                document.getElementById(`ctab-${t}`).className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            document.getElementById(`ctab-${tabName}`).className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-gold-300";
+
+            if (tabName === 'rekap') renderHistoryList();
+            if (tabName === 'pendaftar') renderRegistrantList();
+        }
+
+        function renderStudentList() {
+            const divFilter = document.getElementById('att-division').value;
+            const locFilter = document.getElementById('att-location').value;
+            const container = document.getElementById('student-list-container');
+
+            const filtered = students.filter(s => s.division === divFilter && s.location === locFilter);
+
+            // Update Summary Counters
+            const counts = { H: 0, I: 0, S: 0, A: 0 };
+            filtered.forEach(s => { if (counts[s.status] !== undefined) counts[s.status]++; });
+            document.getElementById('sum-H').textContent = counts.H;
+            document.getElementById('sum-I').textContent = counts.I;
+            document.getElementById('sum-S').textContent = counts.S;
+            document.getElementById('sum-A').textContent = counts.A;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-slate-500 text-xs sm:text-sm">
+                        Belum ada daftar siswa di <strong>${locFilter}</strong> untuk divisi ini.<br>Gunakan kolom <em>"Tambah Siswa"</em> di atas untuk menambahkan.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((student, idx) => {
+                const statuses = [
+                    { code: 'H', label: 'H', activeClass: 'bg-emerald-600 text-white border-emerald-600 shadow-sm' },
+                    { code: 'I', label: 'I', activeClass: 'bg-sky-600 text-white border-sky-600 shadow-sm' },
+                    { code: 'S', label: 'S', activeClass: 'bg-amber-500 text-white border-amber-500 shadow-sm' },
+                    { code: 'A', label: 'A', activeClass: 'bg-rose-600 text-white border-rose-600 shadow-sm' }
+                ];
+
+                const buttonsHtml = statuses.map(st => {
+                    const isSelected = student.status === st.code;
+                    const cls = isSelected 
+                        ? st.activeClass 
+                        : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-100';
+                    return `<button type="button" onclick="setStudentStatus(${student.id}, '${st.code}')" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border font-extrabold text-xs transition-all ${cls}">${st.label}</button>`;
+                }).join('');
+
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-navy-900 text-gold-300 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <div>
+                                <div class="font-bold text-sm text-navy-900">${student.name}</div>
+                                <span class="text-[11px] text-slate-500">${student.pkg}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-1.5">
+                            <div class="flex items-center gap-1.5">
+                                ${buttonsHtml}
+                            </div>
+                            <button type="button" onclick="deleteStudent(${student.id})" class="ml-2 p-2 text-slate-400 hover:text-rose-600 text-xs" title="Hapus Siswa">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setStudentStatus(id, newStatus) {
+            students = students.map(s => s.id === id ? { ...s, status: newStatus } : s);
+            localStorage.setItem('msf_students', JSON.stringify(students));
+            renderStudentList();
+        }
+
+        function addStudent(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('new-student-name');
+            const pkgInput = document.getElementById('new-student-pkg');
+            const divFilter = document.getElementById('att-division').value;
+            const locFilter = document.getElementById('att-location').value;
+
+            const newEntry = {
+                id: Date.now(),
+                name: nameInput.value.trim(),
+                division: divFilter,
+                location: locFilter,
+                pkg: pkgInput.value,
+                status: 'H'
+            };
+
+            students.push(newEntry);
+            localStorage.setItem('msf_students', JSON.stringify(students));
+            nameInput.value = '';
+            renderStudentList();
+            showToast(`${newEntry.name} ditambahkan ke daftar absen.`);
+        }
+
+        function deleteStudent(id) {
+            students = students.filter(s => s.id !== id);
+            localStorage.setItem('msf_students', JSON.stringify(students));
+            renderStudentList();
+            showToast("Data siswa dihapus dari daftar.", false);
+        }
+
+        function saveAttendanceRecord() {
+            const divFilter = document.getElementById('att-division').value;
+            const locFilter = document.getElementById('att-location').value;
+            const dateVal = document.getElementById('att-date').value;
+            const filtered = students.filter(s => s.division === divFilter && s.location === locFilter);
+
+            if (filtered.length === 0) {
+                showToast("Tidak ada siswa di lokasi ini untuk direkap.", false);
+                return;
+            }
+
+            const counts = { H: 0, I: 0, S: 0, A: 0 };
+            filtered.forEach(s => counts[s.status]++);
+
+            const record = {
+                id: Date.now(),
+                date: dateVal,
+                division: divFilter,
+                location: locFilter,
+                total: filtered.length,
+                counts,
+                details: filtered.map(s => `${s.name} (${s.status})`).join(', ')
+            };
+
+            attendanceHistory.unshift(record);
+            localStorage.setItem('msf_att_history', JSON.stringify(attendanceHistory));
+            updateBadges();
+            showToast(`Rekap absensi ${locFilter} tanggal ${dateVal} berhasil disimpan!`);
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('history-list-container');
+            if (attendanceHistory.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8 bg-slate-50 rounded-2xl">Belum ada riwayat absensi yang disimpan.</p>`;
+                return;
+            }
+
+            container.innerHTML = attendanceHistory.map(item => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div>
+                            <span class="text-xs font-extrabold text-navy-900">${item.division}</span>
+                            <span class="text-xs text-slate-500"> • ${item.location}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-navy-900 text-gold-300 text-[11px] font-bold">${item.date}</span>
+                    </div>
+                    <div class="flex gap-3 text-xs font-bold mb-2">
+                        <span class="text-emerald-700">Hadir: ${item.counts.H}</span>
+                        <span class="text-sky-700">Izin: ${item.counts.I}</span>
+                        <span class="text-amber-700">Sakit: ${item.counts.S}</span>
+                        <span class="text-rose-700">Alpha: ${item.counts.A}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 leading-relaxed">${item.details}</p>
+                </div>
+            `).join('');
+        }
+
+        function clearAttendanceHistory() {
+            attendanceHistory = [];
+            localStorage.removeItem('msf_att_history');
+            updateBadges();
+            renderHistoryList();
+            showToast("Riwayat absensi dibersihkan.", false);
+        }
+
+        function renderRegistrantList() {
+            const container = document.getElementById('registrant-list-container');
+            if (newRegistrants.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-8 bg-slate-50 rounded-2xl">Belum ada pendaftar baru dari formulir website.</p>`;
+                return;
+            }
+
+            container.innerHTML = newRegistrants.map(reg => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-navy-900">${reg.name}</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-gold-300/60 text-navy-900 font-bold">${reg.age} Thn</span>
+                        </div>
+                        <p class="text-xs text-swim-700 font-semibold mt-0.5">${reg.pkg}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1"></i>${reg.branch} • Daftar: ${reg.date}</p>
+                    </div>
+                    <a href="https://wa.me/${reg.wa.replace(/^0/, '62')}" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold text-center shrink-0">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Chat (${reg.wa})
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        function updateBadges() {
+            document.getElementById('history-count').textContent = attendanceHistory.length;
+            document.getElementById('registrant-count').textContent = newRegistrants.length;
+        }
+    </script>
+</body>
+</html>
